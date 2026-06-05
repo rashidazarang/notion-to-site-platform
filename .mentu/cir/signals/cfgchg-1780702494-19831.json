@@ -1,0 +1,7 @@
+{
+  "type": "lifecycle",
+  "kind": "cwd_changed",
+  "source": "hook:CwdChanged",
+  "detail": "cwd: /Users/rashid/Desktop -> /Users/rashid/Downloads/nearscale/platform",
+  "timestamp": "2026-06-05T23:34:54Z"
+}
