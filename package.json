@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "description": "Open-core platform around notion-to-site: provision Notion-powered sites you own.",
+  "description": "Parked historical provisioning kernel for notion-to-site. Canonical home: rashidazarang/notion-to-site.",
   "bin": { "nts-provision": "./provision.mjs" },
   "license": "MIT"
 }

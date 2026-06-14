@@ -1,43 +1,36 @@
-# notion-to-site platform
+# notion-to-site platform (parked)
 
-The open-core platform around [`notion-to-site`](https://github.com/rashidazarang/notion-to-site):
-turn a Notion database + a theme into a **live site you own**. The opposite of a
-hosted black box. Same idea as super.so, but you keep a real Next.js repo and deploy.
+Status: parked historical experiment. This repository is no longer an active
+product surface.
 
-> Status: **provisioning kernel** (the headless core). The dashboard is next.
+The canonical home for `notion-to-site` is:
 
-## Model
+https://github.com/rashidazarang/notion-to-site
 
-**Own-the-code (Model A).** Each site is the user's own GitHub repo (generated from
-a starter theme) deployed to their Vercel. We orchestrate; they own everything and
-can eject anytime. A managed-hosting tier can come later.
+The one-command provisioning kernel that used to live here has been preserved in
+the canonical repository at:
 
-## The kernel: `provision.mjs`
+`experiments/platform-kernel/`
 
-Given a theme, a name, and a Notion database, it:
+## What this was
 
-1. generates a new GitHub repo from a starter theme template,
-2. creates a Vercel project (framework `nextjs`, protection off),
-3. sets env (`NOTION_API_KEY`, `NOTION_DATABASE_ID`),
-4. deploys to production from a clone,
-5. returns `{ repoUrl, projectId, url }`.
+This repo held a one-commit proof that a script could turn a starter theme, a
+site name, and Notion credentials into a live site:
 
-```bash
-VERCEL_TOKEN=... VERCEL_TEAM=team_... \
-NOTION_API_KEY=ntn_... NOTION_DATABASE_ID=... \
-node provision.mjs --name my-site --theme rashidazarang/notion-to-site-starter
-# (GITHUB_TOKEN optional; falls back to `gh auth token`)
-```
+1. generate a GitHub repo from `rashidazarang/notion-to-site-starter`,
+2. create a Vercel project,
+3. set `NOTION_API_KEY` and `NOTION_DATABASE_ID`,
+4. deploy to production,
+5. return the repo, project, and URL.
 
-Proven end to end: it provisioned **nts-kernel-demo.vercel.app** (its own repo at
-github.com/rashidazarang/nts-kernel-demo) in one command.
+That proof generated `rashidazarang/nts-kernel-demo`.
 
-## Roadmap
+## Current direction
 
-- **Now:** provisioning kernel (this file).
-- **Next:** a thin dashboard (auth, "new site" wizard, sites list, settings, domains)
-  that calls this kernel. Themes = the starter gallery. Live updates via a Notion
-  webhook to a Vercel deploy hook.
-- **Later:** optional managed-hosting tier + billing.
+`notion-to-site` is a tool you own, not a hosted platform. Active work belongs
+in the library, CLI, starter, docs, themes, and real sites.
 
-See `../PLATFORM-spec.md` for the architecture, super.so RE, and open decisions.
+Do not extend this repository unless the platform path is explicitly reopened.
+If provisioning becomes active again, continue from the canonical repo and
+promote the kernel into a tested `nts deploy` command or package there.
+
